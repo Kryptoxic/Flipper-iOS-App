@@ -46,15 +46,60 @@ extension Feedback.Event {
 
     // TODO: Add Flipper target & version
 
-    func encode() -> String {
-        var result = ""
+    // Sentry envelope: every header and JSON payload takes a single line
+    func encode() throws -> Data {
+        var result = Data()
 
-        result += encodeHeader()
-        result += encodeEvent()
-        result += encodeAttachments()
-        result += encodeFeedback()
+        result.appendLine(try encodeJSON(envelopeHeader))
+        result.append(try encodeItem(type: "event", payload: eventPayload))
+        for attachment in attachments {
+            result.append(try encodeAttachment(attachment))
+        }
+        result.append(try encodeItem(type: "user_report", payload: userReport))
 
         return result
+    }
+}
+
+private extension Feedback.Event {
+    struct EnvelopeHeader: Encodable {
+        let eventId: String
+        let sentAt: String
+    }
+
+    struct ItemHeader: Encodable {
+        let type: String
+        let length: Int
+        var filename: String?
+        var attachmentType: String?
+    }
+
+    struct EventPayload: Encodable {
+        let message: Message
+        let timestamp: Double
+        let release: String
+        let tags: Tags
+        let level: String
+        let eventId: String
+        let environment: String
+        let user: User
+
+        struct Message: Encodable {
+            let formatted: String
+        }
+
+        struct Tags: Encodable {
+            let os: String
+        }
+
+        struct User: Encodable {
+            let id: String
+        }
+    }
+
+    struct UserReport: Encodable {
+        let eventId: String
+        let comments: String
     }
 }
 
@@ -72,95 +117,72 @@ private extension Feedback.Event {
         return "\(bundleID)@\(Bundle.releaseVersion)+\(Bundle.buildVersion)"
     }
 
-    func encodeHeader() -> String {
-        """
-        {\
-        "event_id":"\(id.compactUUID)",\
-        "sent_at":"\(Date().iso8601String)"\
-        }
-
-        """
+    var envelopeHeader: EnvelopeHeader {
+        .init(
+            eventId: id.compactUUID,
+            sentAt: Date().iso8601String)
     }
 
-    func encodeEvent() -> String {
-        let content =
-            """
-            {\
-            "message":{"formatted":"\(subject)"},\
-            "timestamp":\(Date().timeIntervalSince1970),\
-            "release":"\(appBundleVersionBuild)",\
-            "tags":{"os":"\(systemNameVersion)"},\
-            "level":"info",\
-            "event_id":"\(id.compactUUID)",\
-            "environment":"\(environment)",\
-            "user":{"id":"\(DeviceID.uuidString)"}\
-            }
-            """
-
-        let header =
-            """
-            {"type":"event","length":\(content.utf8.count)}
-            """
-
-        return
-            """
-            \(header)
-            \(content)
-
-            """
+    var eventPayload: EventPayload {
+        .init(
+            message: .init(formatted: subject),
+            timestamp: Date().timeIntervalSince1970,
+            release: appBundleVersionBuild,
+            tags: .init(os: systemNameVersion),
+            level: "info",
+            eventId: id.compactUUID,
+            environment: environment,
+            user: .init(id: DeviceID.uuidString))
     }
 
-    func encodeFeedback() -> String {
-        let content =
-            """
-            {\
-            "event_id":"\(id.compactUUID)",\
-            "comments":"\(message)"\
-            }
-            """
-
-        let header =
-            """
-            {"type":"user_report","length":\(content.utf8.count)}
-            """
-
-        return
-            """
-            \(header)
-            \(content)
-
-            """
+    var userReport: UserReport {
+        .init(
+            eventId: id.compactUUID,
+            comments: message)
     }
 
-    func encodeAttachments() -> String {
-        var result = ""
-        for attachment in attachments {
-            result += encodeAttachment(attachment)
-        }
+    func encodeJSON(_ value: some Encodable) throws -> Data {
+        let encoder = JSONEncoder()
+        encoder.keyEncodingStrategy = .convertToSnakeCase
+        return try encoder.encode(value)
+    }
+
+    func encodeItem(
+        type: String,
+        payload: some Encodable
+    ) throws -> Data {
+        let content = try encodeJSON(payload)
+        let header = ItemHeader(type: type, length: content.count)
+
+        var result = Data()
+        result.appendLine(try encodeJSON(header))
+        result.appendLine(content)
         return result
     }
 
-    func encodeAttachment(_ attachment: Feedback.Attachment) -> String {
-        let content = attachment
+    func encodeAttachment(_ attachment: Feedback.Attachment) throws -> Data {
+        let content = Data(attachment
             .content
             .trimmingCharacters(in: .whitespacesAndNewlines)
+            .utf8)
 
-        let header =
-            """
-            {\
-            "filename":"\(attachment.filename)",\
-            "length":\(content.utf8.count),\
-            "type":"attachment",\
-            "attachment_type":"event.attachment"\
-            }
-            """
+        let header = ItemHeader(
+            type: "attachment",
+            length: content.count,
+            filename: attachment.filename,
+            attachmentType: "event.attachment")
 
-        return
-            """
-            \(header)
-            \(content)
+        var result = Data()
+        result.appendLine(try encodeJSON(header))
+        result.appendLine(content)
+        return result
+    }
+}
 
-            """
+private extension Data {
+    mutating func appendLine(_ line: Data) {
+        append(line)
+        append(UInt8(ascii: "\n"))
     }
 }
 

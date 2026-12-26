@@ -30,7 +30,7 @@ class CentryClient {
         request.httpMethod = "POST"
         request.contentType = "application/x-sentry-envelope"
         request.xCentryAuth = "Sentry sentry_key=\(sentryKey)"
-        request.httpBody = .init(event.encode().utf8)
+        request.httpBody = try event.encode()
 
         let (data, _) = try await URLSession.shared.data(for: request)
         return try JSONDecoder().decode(Response.self, from: data)
