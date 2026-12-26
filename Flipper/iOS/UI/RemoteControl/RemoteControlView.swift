@@ -59,10 +59,21 @@ struct RemoteControlView: View {
         VStack(spacing: 0) {
             ZStack {
                 GeometryReader { proxy in
-                    var width: Double {
+                    // NOTE: iPad sheet is wide and short, so limit the width
+                    // to keep the screen from overlapping the buttons above
+                    // or going out of bounds, see the offset below
+                    var maxWidth: Double {
                         isHorizontal
-                            ? proxy.size.width
-                            : min(proxy.size.width, proxy.size.height)
+                            ? (proxy.size.height - 114) / 0.61
+                            : proxy.size.height * 0.84
+                    }
+
+                    var width: Double {
+                        max(0, min(proxy.size.width, maxWidth))
+                    }
+
+                    var centerOffset: Double {
+                        (proxy.size.width - width) / 2
                     }
 
                     var rotation: Angle {
@@ -102,14 +113,14 @@ struct RemoteControlView: View {
                         screenshot()
                     }
                     .frame(width: buttonSide, height: buttonSide)
-                    .offset(x: screenshotOffsetX)
+                    .offset(x: centerOffset + screenshotOffsetX)
                     .offset(y: screenshotOffsetY)
 
                     LockButton(isLocked: device.isLocked) {
                         lockUnlockTapped()
                     }
                     .frame(width: buttonSide, height: buttonSide)
-                    .offset(x: lockOffsetX)
+                    .offset(x: centerOffset + lockOffsetX)
                     .offset(y: lockOffsetY)
 
                     VStack(spacing: 8) {
@@ -144,8 +155,9 @@ struct RemoteControlView: View {
                             .frame(width: width * 0.55)
                             .opacity(isHorizontal ? 1 : 0)
                     }
+                    .frame(width: width)
                     .captureSize(in: $deviceSize)
-                    .offset(y: offset)
+                    .offset(x: centerOffset, y: offset)
                 }
             }
             .padding(.top, 14)

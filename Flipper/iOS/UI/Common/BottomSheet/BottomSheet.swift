@@ -30,9 +30,10 @@ struct BottomSheet<Content: View>: View {
 extension View {
     func bottomSheet<Content: View>(
         isPresented: Binding<Bool>,
+        padSize: CGSize,
         @ViewBuilder content: @escaping () -> Content
     ) -> some View {
-        sheetViewProxy(isPresented: isPresented) {
+        sheetViewProxy(isPresented: isPresented, padSize: padSize) {
             BottomSheet {
                 content()
             }

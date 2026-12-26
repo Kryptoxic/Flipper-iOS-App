@@ -40,6 +40,9 @@ class OverlayController: ObservableObject {
                 )
         )
         viewController.view.backgroundColor = .clear
+        viewController.view.autoresizingMask = [
+            .flexibleWidth, .flexibleHeight
+        ]
 
         entry.view = viewController.view
         entries.append(entry)
@@ -47,6 +50,7 @@ class OverlayController: ObservableObject {
         if let rootViewController = overlay.rootViewController {
             viewController.view.frame = rootViewController.view.frame
         } else {
+            overlay.fitScene()
             overlay.rootViewController = viewController
             overlay.isUserInteractionEnabled = true
             overlay.isHidden = false
@@ -73,6 +77,7 @@ class OverlayController: ObservableObject {
             rootViewController.view.subviews.forEach { view in
                 view.removeFromSuperview()
             }
+            first.frame = rootViewController.view.bounds
             rootViewController.view.addSubview(first)
         } else {
             overlay.isHidden = true

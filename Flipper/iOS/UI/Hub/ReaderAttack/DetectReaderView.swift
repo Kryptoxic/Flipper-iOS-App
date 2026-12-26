@@ -163,6 +163,7 @@ struct DetectReaderView: View {
         }
         .padding(.horizontal, 14)
         .padding(.vertical, 18)
+        .readableWidth()
     }
 
     var body: some View {

@@ -54,6 +54,7 @@ struct SaveAsView: View {
 
                     Spacer()
                 }
+                .readableWidth()
             }
         }
         .navigationBarHidden(true)

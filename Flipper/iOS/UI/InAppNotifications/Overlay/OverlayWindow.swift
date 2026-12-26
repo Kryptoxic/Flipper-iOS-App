@@ -18,6 +18,12 @@ class OverlayWindow: UIWindow {
         fatalError("init(coder:) has not been implemented")
     }
 
+    // NOTE: iPad window could be rotated or resized while overlay was hidden
+    func fitScene() {
+        guard let windowScene else { return }
+        frame = windowScene.coordinateSpace.bounds
+    }
+
     override func point(inside point: CGPoint, with event: UIEvent?) -> Bool {
         switch interaction {
         case .fullscreen:

@@ -6,32 +6,37 @@ struct ScrollScreenshots: View {
     let onLoadImage: (UIImage, Int) -> Void
 
     var body: some View {
-        ScrollViewReader { proxy in
-            ScrollView(.horizontal, showsIndicators: false) {
-                HStack(spacing: 0) {
-                    ForEachIndexed(screenshots) { screenshot, _ in
-                        ZoomScreenshot(
-                            screenshot: screenshot,
-                            currentIndex: $currentIndex,
-                            onSwipeRight: onSwipeRight,
-                            onSwipeLeft: onSwipeLeft
-                        )
-                        .frame(width: UIScreen.main.bounds.width)
+        GeometryReader { geometry in
+            ScrollViewReader { proxy in
+                ScrollView(.horizontal, showsIndicators: false) {
+                    HStack(spacing: 0) {
+                        ForEachIndexed(screenshots) { screenshot, _ in
+                            ZoomScreenshot(
+                                screenshot: screenshot,
+                                currentIndex: $currentIndex,
+                                onSwipeRight: onSwipeRight,
+                                onSwipeLeft: onSwipeLeft
+                            )
+                            .frame(width: geometry.size.width)
+                        }
                     }
                 }
-            }
-            // TODO: Remove when fixed
-            #if !DEBUG
-            .scrollDisabled(true)
-            #endif
-            .onChange(of: currentIndex) { newIndex in
-                withAnimation {
-                    proxy.scrollTo(newIndex, anchor: .center)
+                // TODO: Remove when fixed
+                #if !DEBUG
+                .scrollDisabled(true)
+                #endif
+                .onChange(of: currentIndex) { newIndex in
+                    withAnimation {
+                        proxy.scrollTo(newIndex, anchor: .center)
+                    }
                 }
-            }
-            .onAppear {
-                withAnimation {
+                .onChange(of: geometry.size.width) { _ in
                     proxy.scrollTo(currentIndex, anchor: .center)
+                }
+                .onAppear {
+                    withAnimation {
+                        proxy.scrollTo(currentIndex, anchor: .center)
+                    }
                 }
             }
         }

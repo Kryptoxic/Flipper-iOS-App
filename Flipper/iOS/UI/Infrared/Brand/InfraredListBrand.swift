@@ -14,6 +14,8 @@ extension InfraredView {
             tableViewController.tableView.dataSource = context.coordinator
             tableViewController.tableView.delegate = context.coordinator
             tableViewController.tableView
+                .cellLayoutMarginsFollowReadableWidth = true
+            tableViewController.tableView
                 .sectionIndexColor = UIColor(Color.black40)
             return tableViewController
         }

@@ -7,7 +7,10 @@ struct SelectChannel: View {
     let onChannelSelected: (Update.Channel) -> Void
 
     @State private var showChannelSelector = false
-    @State private var channelSelectorOffset = 0.0
+    @State private var buttonFrame: CGRect = .zero
+
+    // NOTE: aligns the popup with the edge of the card
+    private var cardPadding: Double { 12 }
 
     var body: some View {
         SelectChannelButton(version: version) {
@@ -15,20 +18,35 @@ struct SelectChannel: View {
         }
         .background(GeometryReader {
             Color.clear.preference(
-                key: OffsetKey.self,
-                value: $0.frame(in: .global).origin.y)
+                key: FrameKey.self,
+                value: $0.frame(in: .global))
         })
-        .onPreferenceChange(OffsetKey.self) {
-            channelSelectorOffset = $0
+        .onPreferenceChange(FrameKey.self) {
+            buttonFrame = $0
         }
         .popup(isPresented: $showChannelSelector) {
-            SelectChannelPopup {
-                showChannelSelector = false
-                onChannelSelected($0)
+            GeometryReader { proxy in
+                let origin = proxy.frame(in: .global).origin
+                let trailing = buttonFrame.maxX + cardPadding
+
+                SelectChannelPopup {
+                    showChannelSelector = false
+                    onChannelSelected($0)
+                }
+                .offset(
+                    x: trailing - SelectChannelPopup.width - origin.x,
+                    y: buttonFrame.maxY - origin.y
+                )
             }
-            .offset(y: channelSelectorOffset + platformOffset)
-            .padding(.trailing, 14)
         }
+    }
+}
+
+private struct FrameKey: PreferenceKey {
+    static let defaultValue: CGRect = .zero
+
+    static func reduce(value: inout CGRect, nextValue: () -> CGRect) {
+        value = nextValue()
     }
 }
 

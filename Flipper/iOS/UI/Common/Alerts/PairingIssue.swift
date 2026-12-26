@@ -11,7 +11,7 @@ struct PairingIssueAlert: View {
                 .font(.system(size: 16, weight: .bold))
             Text(
                 "Bluetooth pairing failed. " +
-                "Remove old pairing from iPhone Settings."
+                "Remove old pairing from Bluetooth Settings."
             )
             .font(.system(size: 14, weight: .medium))
             .multilineTextAlignment(.center)
@@ -24,7 +24,7 @@ struct PairingIssueAlert: View {
                     HStack {
                         Text("1.")
                             .font(.system(size: 14, weight: .bold))
-                        Text("Go to iPhone Bluetooth Settings")
+                        Text("Go to Bluetooth Settings")
                             .font(.system(size: 14, weight: .regular))
                         Spacer()
                     }

@@ -49,6 +49,7 @@ struct HexKeyboard: View {
             }
         }
         .padding(14)
+        .readableWidth()
         .background(Color.keyboardBackground)
     }
 }

@@ -136,12 +136,14 @@ extension ReportBugView {
                         }
                         .padding(14)
                         .padding(.bottom, proxy.safeAreaInsets.bottom)
+                        .readableWidth()
                     }
                     .padding(.bottom, proxy.safeAreaInsets.bottom)
                 }
 
                 submitButton
                     .padding(14)
+                    .readableWidth()
             }
             .ignoresSafeArea(.keyboard)
             .onTapGesture {

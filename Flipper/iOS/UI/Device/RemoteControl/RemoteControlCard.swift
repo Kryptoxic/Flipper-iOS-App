@@ -5,7 +5,7 @@ struct RemoteControlCard: View {
         NavigationCard(
             name: "Remote Control",
             description:
-                "Control your Flipper Zero remotely via mobile phone",
+                "Control your Flipper Zero remotely via mobile device",
             image: "HubRemoteControl"
         )
     }

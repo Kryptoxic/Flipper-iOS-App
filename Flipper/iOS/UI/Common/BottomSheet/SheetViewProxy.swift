@@ -4,13 +4,15 @@ extension View {
     func sheetViewProxy<SheetView: View>(
         isPresented: Binding<Bool>,
         detents: [UISheetPresentationController.Detent] = [.medium()],
+        padSize: CGSize,
         @ViewBuilder content: @escaping () -> SheetView
     ) -> some View {
         self.background {
             SheetViewProxy(
                 sheetView: content(),
                 isPresented: isPresented,
-                detents: detents
+                detents: detents,
+                padSize: padSize
             )
         }
     }
@@ -20,6 +22,7 @@ struct SheetViewProxy<SheetView: View>: UIViewControllerRepresentable {
     var sheetView: SheetView
     @Binding var isPresented: Bool
     let detents: [UISheetPresentationController.Detent]
+    let padSize: CGSize
 
     let controller = UIViewController()
 
@@ -35,6 +38,11 @@ struct SheetViewProxy<SheetView: View>: UIViewControllerRepresentable {
         if isPresented {
             let sheetViewController = HostingController(rootView: sheetView)
             sheetViewController.detents = detents
+            // NOTE: iPad centers the sheet and ignores detents
+            if onPad {
+                sheetViewController.modalPresentationStyle = .formSheet
+                sheetViewController.preferredContentSize = padSize
+            }
             uiViewController.present(sheetViewController, animated: true) {
                 DispatchQueue.main.async {
                     self.isPresented = false

@@ -21,6 +21,20 @@ func share(
         topController = presentedViewController
     }
 
+    // NOTE: iPad presents it as a popover and crashes without an anchor
+    if
+        let popover = activityController.popoverPresentationController,
+        let view = topController?.view
+    {
+        popover.sourceView = view
+        popover.sourceRect = .init(
+            x: view.bounds.midX,
+            y: view.bounds.midY,
+            width: 0,
+            height: 0)
+        popover.permittedArrowDirections = []
+    }
+
     topController?.present(activityController, animated: true, completion: nil)
 }
 

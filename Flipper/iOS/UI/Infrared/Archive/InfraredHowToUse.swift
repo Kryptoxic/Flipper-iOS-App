@@ -35,7 +35,7 @@ struct InfraredHowToUseDialog: View {
                     .font(.system(size: 14, weight: .bold))
 
                 Text("Point Flipper Zero at the device. Tap or hold " +
-                     "the button from your phone to send the signal remotely")
+                     "the button in the app to send the signal remotely")
                     .font(.system(size: 14, weight: .medium))
                     .multilineTextAlignment(.center)
                     .foregroundColor(descriptionColor)

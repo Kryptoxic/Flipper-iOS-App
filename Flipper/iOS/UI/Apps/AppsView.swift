@@ -17,6 +17,7 @@ struct AppsView: View {
 
     @State private var predicate = ""
     @State private var showSearchView = false
+    @State private var width = 0.0
 
     @State private var isNotConnectedAlertPresented = false
 
@@ -53,6 +54,7 @@ struct AppsView: View {
             }
             // NOTE: Fixes Error views size
             .frame(maxWidth: .infinity, maxHeight: .infinity)
+            .onWidthChange { width = $0 }
             .background(Color.background)
             .navigationBarBackground(Color.a1)
             .navigationBarTitleDisplayMode(.inline)
@@ -77,7 +79,7 @@ struct AppsView: View {
                         }
                     }
                 } else {
-                    PrincipalToolbarItems(expanding: true) {
+                    PrincipalToolbarItems(expandingWidth: width) {
                         HStack(spacing: 14) {
                             SearchField(
                                 placeholder: "App name, description",

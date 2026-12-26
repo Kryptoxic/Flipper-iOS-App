@@ -61,7 +61,10 @@ struct InfoView: View {
                 }
             }
         }
-        .bottomSheet(isPresented: $showShareKind) {
+        .bottomSheet(
+            isPresented: $showShareKind,
+            padSize: .init(width: 400, height: 278)
+        ) {
             ShareView(item: current) { items in
                 self.shareItems = items
             }

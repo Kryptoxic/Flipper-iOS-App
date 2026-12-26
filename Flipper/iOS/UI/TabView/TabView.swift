@@ -103,6 +103,7 @@ struct TabView: View {
                 .foregroundColor(hubColor)
             }
             .padding(3)
+            .frame(maxWidth: Double.readableWidth)
         }
         .background(.surfaceBottomBarBody)
     }

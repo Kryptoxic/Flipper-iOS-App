@@ -42,6 +42,7 @@ struct DeletedInfoView: View {
                 Spacer()
             }
             .padding(.top, 14)
+            .readableWidth()
         }
         .navigationBarBackButtonHidden(true)
         .navigationBarTitleDisplayMode(.inline)

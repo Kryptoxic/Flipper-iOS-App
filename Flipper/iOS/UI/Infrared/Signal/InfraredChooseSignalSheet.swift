@@ -40,12 +40,13 @@ struct InfraredChooseSignalSheet: View {
 
             Text("Skip")
                 .padding(.top, 12)
-                .padding(.bottom, onMac ? 24 : 0)
+                .padding(.bottom, onMac || onPad ? 24 : 0)
                 .foregroundColor(Color.a2)
                 .font(.system(size: 16, weight: .medium))
                 .onTapGesture { onConfirm(.skipped) }
         }
         .padding(.top, 24)
+        .frame(idealWidth: 400)
         .background(backgroundColor)
     }
 }

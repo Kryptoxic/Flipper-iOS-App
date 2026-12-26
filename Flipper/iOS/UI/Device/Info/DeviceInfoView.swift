@@ -81,6 +81,7 @@ struct DeviceInfoView: View {
             }
             .textSelection(.enabled)
             .padding(.vertical, 14)
+            .readableWidth()
         }
         .background(Color.background)
         .navigationBarBackground(Color.a1)

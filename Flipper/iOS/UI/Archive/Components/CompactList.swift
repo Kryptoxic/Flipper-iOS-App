@@ -5,9 +5,9 @@ struct CompactList: View {
     let items: [ArchiveItem]
     let onItemSelected: (ArchiveItem) -> Void
 
+    // NOTE: two columns on iPhone, as many as fit on iPad
     let columns = [
-        GridItem(.flexible(minimum: 0, maximum: .infinity)),
-        GridItem(.flexible(minimum: 0, maximum: .infinity))
+        GridItem(.adaptive(minimum: 140))
     ]
 
     var body: some View {

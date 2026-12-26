@@ -12,9 +12,9 @@ extension InfraredView {
         @State private var categories: [InfraredCategory] = []
         @State private var error: InfraredModel.Error.Network?
 
+        // NOTE: two columns on iPhone, as many as fit on iPad
         private let columns = [
-            GridItem(.flexible(), spacing: 12),
-            GridItem(.flexible(), spacing: 12)
+            GridItem(.adaptive(minimum: 136), spacing: 12)
         ]
 
         var body: some View {
@@ -39,6 +39,7 @@ extension InfraredView {
                             }
                         }
                         .padding(14)
+                        .readableWidth(.gridWidth)
                     }
                 }
             }

@@ -78,6 +78,7 @@ struct AppConcernView: View {
                 .disabled(!isValid)
             }
             .padding(14)
+            .readableWidth()
         }
         .navigationBarBackground(Color.a1)
         .navigationBarBackButtonHidden(true)

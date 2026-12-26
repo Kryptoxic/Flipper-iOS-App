@@ -48,7 +48,7 @@ struct HelpView: View {
 
             HelpPoint(
                 number: "3",
-                text: "Check Bluetooth connection on your phone.",
+                text: "Check Bluetooth connection on your mobile device.",
                 linkLabel: "Go to Bluetooth settings",
                 linkURL: .systemSettings)
 

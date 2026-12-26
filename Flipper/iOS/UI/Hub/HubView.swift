@@ -26,6 +26,7 @@ struct HubView: View {
                     }
                 }
                 .padding(14)
+                .readableWidth()
             }
             .background(Color.background)
             .navigationBarBackground(Color.a1)

@@ -27,6 +27,7 @@ extension ArchiveView {
                         path.append(Destination.info(item))
                     }
                     .padding(14)
+                    .readableWidth(.gridWidth)
                 }
             }
             .background(Color.background)

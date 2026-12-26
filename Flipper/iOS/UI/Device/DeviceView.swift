@@ -169,13 +169,7 @@ struct DeviceView: View {
                                     Divider()
 
                                     if canForget {
-                                        ActionButton(
-                                            image: "Forget",
-                                            title: "Forget Flipper"
-                                        ) {
-                                            showForgetAction = true
-                                        }
-                                        .foregroundColor(.sRed)
+                                        forgetButton
                                     }
                                 }
                             }
@@ -184,23 +178,9 @@ struct DeviceView: View {
                         .padding(.vertical, 24)
                         .padding(.horizontal, 14)
                     }
+                    .readableWidth()
                 }
                 .background(Color.background)
-                .confirmationDialog(
-                    "Forget Flipper?",
-                    isPresented: $showForgetAction,
-                    titleVisibility: .visible,
-                    presenting: flipper
-                ) { _ in
-                    Button("Forget Flipper", role: .destructive) {
-                        device.forgetDevice()
-                    }
-                } message: { flipper in
-                    Text(
-                        "App will no longer be paired with " +
-                        "Flipper \(flipper.name)"
-                    )
-                }
                 .refreshable(isEnabled: isDeviceAvailable) {
                     updateModel.updateAvailableFirmware()
                 }
@@ -259,6 +239,32 @@ struct DeviceView: View {
                 .environmentObject(device)
         }
         .environment(\.path, $path)
+    }
+
+    // NOTE: iPad anchors the dialog to the view it's attached to
+    var forgetButton: some View {
+        ActionButton(
+            image: "Forget",
+            title: "Forget Flipper"
+        ) {
+            showForgetAction = true
+        }
+        .foregroundColor(.sRed)
+        .confirmationDialog(
+            "Forget Flipper?",
+            isPresented: $showForgetAction,
+            titleVisibility: .visible,
+            presenting: flipper
+        ) { _ in
+            Button("Forget Flipper", role: .destructive) {
+                device.forgetDevice()
+            }
+        } message: { flipper in
+            Text(
+                "App will no longer be paired with " +
+                "Flipper \(flipper.name)"
+            )
+        }
     }
 
     func suggestNotifications() {

@@ -19,6 +19,7 @@ struct EditInfoView: View {
 
             Spacer()
         }
+        .readableWidth()
         .navigationBarBackButtonHidden(true)
         .navigationBarTitleDisplayMode(.inline)
         .toolbar {

@@ -19,6 +19,7 @@ struct ArchiveView: View {
 
     @State private var predicate = ""
     @State private var showSearchView = false
+    @State private var width = 0.0
 
     enum Destination: Hashable {
         case info(ArchiveItem)
@@ -64,23 +65,26 @@ struct ArchiveView: View {
                     ArchiveSearchView(predicate: $predicate)
                 } else {
                     ScrollView {
-                        CategoryCard(
-                            groups: groups,
-                            deletedCount: archive.deleted.count
-                        )
-                        .padding(14)
+                        Group {
+                            CategoryCard(
+                                groups: groups,
+                                deletedCount: archive.deleted.count
+                            )
+                            .padding(14)
 
-                        if !favoriteItems.isEmpty {
-                            FavoritesSection(items: favoriteItems)
-                                .padding(.horizontal, 14)
-                                .padding(.bottom, 14)
-                        }
+                            if !favoriteItems.isEmpty {
+                                FavoritesSection(items: favoriteItems)
+                                    .padding(.horizontal, 14)
+                                    .padding(.bottom, 14)
+                            }
 
-                        if !archive.items.isEmpty {
-                            AllItemsSection(items: sortedItems)
-                                .padding(.horizontal, 14)
-                                .padding(.bottom, 14)
+                            if !archive.items.isEmpty {
+                                AllItemsSection(items: sortedItems)
+                                    .padding(.horizontal, 14)
+                                    .padding(.bottom, 14)
+                            }
                         }
+                        .readableWidth(.gridWidth)
                     }
                     .refreshable(isEnabled: canPullToRefresh) {
                         refresh()
@@ -89,6 +93,7 @@ struct ArchiveView: View {
             }
             // NOTE: Fixes Connecting/Syncing views size
             .frame(maxWidth: .infinity, maxHeight: .infinity)
+            .onWidthChange { width = $0 }
             .background(Color.background)
             .navigationBarBackground(Color.a1)
             .navigationBarTitleDisplayMode(.inline)
@@ -106,7 +111,7 @@ struct ArchiveView: View {
                         }
                     }
                 } else {
-                    PrincipalToolbarItems(expanding: true) {
+                    PrincipalToolbarItems(expandingWidth: width) {
                         HStack(spacing: 14) {
                             SearchField(
                                 placeholder: "Search by name and note",

@@ -29,6 +29,7 @@ struct UpdateWhatsNewView: View {
             ScrollView {
                 GitHubMarkdown(firmware.changelog)
                     .padding(.horizontal, 14)
+                    .readableWidth()
             }
 
             UpdateButton(state: state) {
@@ -36,6 +37,7 @@ struct UpdateWhatsNewView: View {
                 startUpdate()
             }
             .padding(.bottom, 8)
+            .readableWidth()
         }
     }
 }

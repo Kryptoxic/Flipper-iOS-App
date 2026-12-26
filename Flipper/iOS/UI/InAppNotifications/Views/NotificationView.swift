@@ -16,6 +16,7 @@ struct NotificationView<Content: View>: View {
     var body: some View {
         ZStack(alignment: .bottom) {
             content
+                .frame(maxWidth: 480)
                 // NOTE: collapses the Spacer inside Banner so the
                 // measured frame is the visible banner, not the
                 // whole screen

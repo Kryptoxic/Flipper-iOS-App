@@ -61,6 +61,7 @@ struct InstructionView: View {
             .padding(.top, 18)
             .padding(.bottom, 12)
         }
+        .readableWidth()
     }
 
     func openTermsOfService() {

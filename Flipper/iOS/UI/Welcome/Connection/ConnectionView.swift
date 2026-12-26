@@ -79,6 +79,7 @@ struct ConnectionView: View {
             .disabled(central.isConnecting)
         }
         .padding(.horizontal, 16)
+        .readableWidth()
         .background(Color.background)
         .navigationBarBackButtonHidden(true)
         .navigationBarTitleDisplayMode(.inline)

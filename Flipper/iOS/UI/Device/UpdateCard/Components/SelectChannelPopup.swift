@@ -3,57 +3,56 @@ import Core
 import SwiftUI
 
 struct SelectChannelPopup: View {
+    static let width = 220.0
+
     let onChannelSelected: (Update.Channel) -> Void
 
     var body: some View {
-        HStack {
-            Spacer()
-            Card {
-                VStack(alignment: .leading, spacing: 0) {
-                    ChannelMenuRow(
-                        title: "Release",
-                        color: .release,
-                        description: "Stable release (recommended)",
-                        onPress: { onChannelSelected(.release) }
-                    )
-                    .padding(12)
+        Card {
+            VStack(alignment: .leading, spacing: 0) {
+                ChannelMenuRow(
+                    title: "Release",
+                    color: .release,
+                    description: "Stable release (recommended)",
+                    onPress: { onChannelSelected(.release) }
+                )
+                .padding(12)
 
-                    Divider()
-                        .padding(0)
+                Divider()
+                    .padding(0)
 
-                    ChannelMenuRow(
-                        title: "Release-Candidate",
-                        color: .candidate,
-                        description: "Pre-release under testing",
-                        onPress: { onChannelSelected(.candidate) }
-                    )
-                    .padding(12)
+                ChannelMenuRow(
+                    title: "Release-Candidate",
+                    color: .candidate,
+                    description: "Pre-release under testing",
+                    onPress: { onChannelSelected(.candidate) }
+                )
+                .padding(12)
 
-                    Divider()
-                        .padding(0)
+                Divider()
+                    .padding(0)
 
-                    ChannelMenuRow(
-                        title: "Development",
-                        color: .development,
-                        description: "Daily unstable build, lots of bugs",
-                        onPress: { onChannelSelected(.development) }
-                    )
-                    .padding(12)
+                ChannelMenuRow(
+                    title: "Development",
+                    color: .development,
+                    description: "Daily unstable build, lots of bugs",
+                    onPress: { onChannelSelected(.development) }
+                )
+                .padding(12)
 
-                    Divider()
-                        .padding(0)
+                Divider()
+                    .padding(0)
 
-                    ChannelMenuRow(
-                        title: "Custom",
-                        color: .custom,
-                        description: "Upload file with custom firmware",
-                        onPress: { onChannelSelected(.custom) }
-                    )
-                    .padding(12)
-                }
+                ChannelMenuRow(
+                    title: "Custom",
+                    color: .custom,
+                    description: "Upload file with custom firmware",
+                    onPress: { onChannelSelected(.custom) }
+                )
+                .padding(12)
             }
-            .frame(width: 220)
         }
+        .frame(width: Self.width)
     }
 }
 

@@ -98,6 +98,7 @@ struct DeviceUpdateView: View {
             }
             .padding(.bottom, 8)
         }
+        .readableWidth()
         .alert(isPresented: $showCancelUpdate) {
             Alert(
                 title: Text("Stop Update?"),

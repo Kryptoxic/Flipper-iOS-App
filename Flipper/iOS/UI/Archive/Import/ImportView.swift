@@ -48,6 +48,7 @@ struct ImportView: View {
                     }
                     .padding(.top, 6)
                     .padding(.horizontal, 24)
+                    .readableWidth()
                 }
             case .error(.noInternet):
                 VStack {
@@ -88,6 +89,7 @@ struct ImportView: View {
                         .padding(.top, 6)
                         .padding(.horizontal, 24)
                     }
+                    .readableWidth()
                 }
             }
         }

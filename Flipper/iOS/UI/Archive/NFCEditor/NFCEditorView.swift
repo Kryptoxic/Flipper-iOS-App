@@ -47,20 +47,23 @@ struct NFCEditorView: View {
                     hexKeyboardController.onKey(.ok)
                 })
 
-                ScrollView {
-                    VStack(spacing: 24) {
-                        NFCCard(
-                            mifareType: mifareType,
-                            uid: uid,
-                            atqa: atqa,
-                            sak: sak)
+                GeometryReader { proxy in
+                    ScrollView {
+                        VStack(spacing: 24) {
+                            NFCCard(
+                                mifareType: mifareType,
+                                uid: uid,
+                                atqa: atqa,
+                                sak: sak)
 
-                        HexEditor(
-                            bytes: $bytes,
-                            width: UIScreen.main.bounds.width - 28
-                        )
+                            HexEditor(
+                                bytes: $bytes,
+                                width: contentWidth(proxy) - 28
+                            )
+                        }
+                        .padding(14)
+                        .readableWidth()
                     }
-                    .padding(14)
                 }
                 .navigationDestination(isPresented: $showSaveAs) {
                     SaveAsView(item: $item)
@@ -98,6 +101,10 @@ struct NFCEditorView: View {
         .onChange(of: bytes) { _ in
             updateUID()
         }
+    }
+
+    func contentWidth(_ proxy: GeometryProxy) -> Double {
+        max(28, min(proxy.size.width, Double.readableWidth))
     }
 
     func updateUID() {

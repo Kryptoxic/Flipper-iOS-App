@@ -29,6 +29,7 @@ extension InfraredView {
 
                 Spacer()
             }
+            .readableWidth()
             .frame(maxWidth: .infinity, maxHeight: .infinity)
             .background(Color.background)
             .navigationBarBackButtonHidden(true)

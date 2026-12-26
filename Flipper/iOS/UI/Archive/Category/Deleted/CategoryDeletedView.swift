@@ -34,6 +34,7 @@ extension ArchiveView {
                         path.append(Destination.infoDeleted(item))
                     }
                     .padding(14)
+                    .readableWidth(.gridWidth)
                 }
             }
             .background(Color.background)

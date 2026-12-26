@@ -90,15 +90,9 @@ extension InfraredDebugLayout {
                         .pickerStyle(.segmented)
                         .padding()
 
-                        ScrollView(.horizontal) {
-                            LazyHStack(alignment: .center, spacing: 0) {
-                                ForEach(Array(layouts.keys), id: \.self) {
-                                    Layout(
-                                        file: $0,
-                                        layout: layouts[$0]!
-                                    )
-                                    .environment(\.layoutState, layoutState)
-                                }
+                        GeometryReader { proxy in
+                            ScrollView(.horizontal) {
+                                pages(width: proxy.size.width)
                             }
                         }
                     }
@@ -119,11 +113,25 @@ extension InfraredDebugLayout {
                 }
             }
         }
+
+        func pages(width: Double) -> some View {
+            LazyHStack(alignment: .center, spacing: 0) {
+                ForEach(Array(layouts.keys), id: \.self) {
+                    Layout(
+                        file: $0,
+                        layout: layouts[$0]!,
+                        width: width
+                    )
+                    .environment(\.layoutState, layoutState)
+                }
+            }
+        }
     }
 
     struct Layout: View {
         let file: InfraredFile
         let layout: InfraredLayout
+        let width: Double
 
         var body: some View {
             VStack {
@@ -131,7 +139,7 @@ extension InfraredDebugLayout {
                     .font(.system(size: 14, weight: .medium))
 
                 InfraredLayoutPagesView(layout: layout)
-                    .frame(width: UIScreen.main.bounds.width)
+                    .frame(width: width)
                     .frame(maxHeight: .infinity)
             }
         }

@@ -89,6 +89,7 @@ extension InfraredView {
                     )
                     .presentationDragIndicator(.hidden)
                     .presentationDetents([.height(150)])
+                    .padPresentationFitted()
                     .pickerStyle(.segmented)
                 }
             }

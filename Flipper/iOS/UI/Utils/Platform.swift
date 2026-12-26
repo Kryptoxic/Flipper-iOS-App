@@ -8,4 +8,8 @@ extension View {
     var onMac: Bool {
         ProcessInfo.processInfo.isiOSAppOnMac
     }
+
+    var onPad: Bool {
+        UIDevice.current.userInterfaceIdiom == .pad
+    }
 }

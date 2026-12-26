@@ -39,6 +39,7 @@ struct InfraredEditorView: View {
             }
             .listStyle(.plain)
             .scrollContentBackground(.hidden)
+            .readableWidth()
         }
         .alert(item: $error) { error in
             Alert(title: Text(error))

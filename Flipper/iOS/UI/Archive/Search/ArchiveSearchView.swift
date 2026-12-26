@@ -30,6 +30,7 @@ struct ArchiveSearchView: View {
                         path.append(ArchiveView.Destination.info(item))
                     }
                     .padding(14)
+                    .readableWidth(.gridWidth)
                 }
                 .customBackground(.background)
             }

@@ -38,6 +38,7 @@ struct AppSearchView: View {
                 ScrollView {
                     AppList(applications: applications)
                         .padding(14)
+                        .readableWidth()
                 }
                 .customBackground(.background)
             }

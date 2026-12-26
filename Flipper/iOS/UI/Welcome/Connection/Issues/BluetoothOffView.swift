@@ -12,7 +12,7 @@ struct BluetoothOffView: View {
             Text("Turn On Bluetooth")
                 .font(.system(size: 16, weight: .medium))
 
-            Text("Bluetooth on your phone is turned off")
+            Text("Bluetooth on your mobile device is turned off")
                 .multilineTextAlignment(.center)
                 .font(.system(size: 14, weight: .medium))
                 .foregroundColor(.black40)

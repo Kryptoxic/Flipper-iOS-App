@@ -54,6 +54,7 @@ struct AllAppsView: View {
                     }
                 }
                 .padding(.top, 14)
+                .readableWidth()
             }
             .onChange(of: sortOrder) { _ in
                 onSortOrderChanged()

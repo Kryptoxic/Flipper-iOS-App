@@ -29,16 +29,22 @@ struct LeadingToolbarItems<Content: View>: ToolbarContent {
 
 struct PrincipalToolbarItems<Content: View>: ToolbarContent {
     let alignment: HorizontalAlignment
-    let expanding: Bool
+    let expandingWidth: Double?
+
+    var contentWidth: Double? {
+        guard let expandingWidth else { return nil }
+        return max(0, min(expandingWidth, .readableWidth) - 32)
+    }
+
     @ViewBuilder var content: () -> Content
 
     init(
         alignment: HorizontalAlignment = .center,
-        expanding: Bool = false,
+        expandingWidth: Double? = nil,
         @ViewBuilder content: @escaping () -> Content
     ) {
         self.alignment = alignment
-        self.expanding = expanding
+        self.expandingWidth = expandingWidth
         self.content = content
     }
 
@@ -76,11 +82,11 @@ struct PrincipalToolbarItems<Content: View>: ToolbarContent {
             } else {
                 ToolbarItem(placement: .principal) {
                     Group {
-                        if expanding {
+                        if let contentWidth {
                             // flexible content (search field) — take the
                             // full bar width instead of the hugged size
                             content()
-                                .frame(width: UIScreen.main.bounds.width - 32)
+                                .frame(width: contentWidth)
                         } else {
                             content()
                                 .fixedSize()

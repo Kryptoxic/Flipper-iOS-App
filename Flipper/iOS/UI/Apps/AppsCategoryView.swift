@@ -52,6 +52,7 @@ struct AppsCategoryView: View {
 
                     }
                     .padding(.vertical, 18)
+                    .readableWidth()
                 }
                 .refreshable {
                     reload()

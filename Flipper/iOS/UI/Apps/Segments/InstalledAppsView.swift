@@ -83,6 +83,7 @@ struct InstalledAppsView: View {
                         }
                         .padding(.vertical, 14)
                         .opacity(noApps ? 0 : 1)
+                        .readableWidth()
                     }
                     .refreshable(isEnabled: !isLoading) {
                         reload()

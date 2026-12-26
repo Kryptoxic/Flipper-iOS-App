@@ -28,6 +28,7 @@ struct InfraredInfoView: View {
 
                 Spacer()
             }
+            .readableWidth()
         }
         .navigationBarBackButtonHidden(true)
         .navigationBarTitleDisplayMode(.inline)
