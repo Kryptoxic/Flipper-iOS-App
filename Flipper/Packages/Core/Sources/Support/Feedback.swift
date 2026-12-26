@@ -32,6 +32,7 @@ public class Feedback {
          let event = Event(
             subject: subject,
             message: message,
+            systemNameVersion: await Event.systemNameVersion,
             attachments: attachLogs ? await attachments : [])
 
         let client = CentryClient()

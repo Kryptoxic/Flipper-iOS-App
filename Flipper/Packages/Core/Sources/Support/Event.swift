@@ -2,7 +2,7 @@ import Analytics
 
 import Foundation
 
-#if canImport(UIKIt)
+#if canImport(UIKit)
 import UIKit
 #endif
 
@@ -11,12 +11,19 @@ extension Feedback {
         let id: UUID
         let subject: String
         let message: String
+        let systemNameVersion: String
         let attachments: [Attachment]
 
-        init(subject: String, message: String, attachments: [Attachment]) {
+        init(
+            subject: String,
+            message: String,
+            systemNameVersion: String,
+            attachments: [Attachment]
+        ) {
             self.id = UUID()
             self.subject = subject
             self.message = message
+            self.systemNameVersion = systemNameVersion
             self.attachments = attachments
         }
     }
@@ -28,6 +35,15 @@ extension Feedback {
 }
 
 extension Feedback.Event {
+    @MainActor
+    static var systemNameVersion: String {
+        #if canImport(UIKit) && !os(watchOS)
+        "\(UIDevice.current.systemName) \(UIDevice.current.systemVersion)"
+        #else
+        "unknown"
+        #endif
+    }
+
     // TODO: Add Flipper target & version
 
     func encode() -> String {
@@ -48,14 +64,6 @@ private extension Feedback.Event {
         return "DEBUG"
         #else
         return Bundle.isAppStoreBuild ? "App Store" : "TestFlight"
-        #endif
-    }
-
-    var systemNameVersion: String {
-        #if canImport(UIKIt)
-        "\(UIDevice.current.systemName) \(UIDevice.current.systemVersion)"
-        #else
-        "unknown"
         #endif
     }
 
